@@ -1,0 +1,161 @@
+/* 1. Global Reset & Font Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif; /* Clean Google Font */
+}
+
+/* 2. Main Background Setup (Animated Gradient) */
+body {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
+    height: 100vh;           /* Take full viewport height */
+    
+    /* Beautiful initial gradient */
+    background: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite; /* Slow movement animation */
+    
+    color: white; /* Make all text white by default */
+}
+
+/* Keyframes to make the gradient move smoothly */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 3. The Weather Card (Glassmorphism Effect) */
+.card {
+    background: rgba(0, 0, 0, 0.35);  /* Semi-transparent dark overlay */
+    backdrop-filter: blur(15px);      /* Glass blur effect */
+    padding: 2.5rem;
+    border-radius: 24px;              /* Rounded corners */
+    width: 90%;                       /* Responsive width */
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* Deep shadow */
+    
+    /* Make the card fade in nicely */
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. Search Area Setup */
+.search {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    margin-bottom: 2rem;
+}
+
+/* The actual input text box */
+.search-bar {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: white;
+    font-size: 1.1rem;
+    width: 100%;
+}
+
+.search-bar::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* The search button */
+.search-btn {
+    border: none;
+    background: white;
+    color: #4facfe; /* Blue color matching the theme */
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* Hover animation for the button */
+.search-btn:hover {
+    transform: scale(1.1); /* Slightly expand */
+    background: #f0f0f0;
+}
+
+/* 5. Main Weather Info */
+.weather {
+    display: none; /* Hidden at first until we have real data */
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+.city {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.temp {
+    font-size: 4.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft text shadow */
+}
+
+/* Aligns icon and description side by side */
+.flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.icon {
+    width: 70px;
+}
+
+.description {
+    text-transform: capitalize; /* "broken clouds" -> "Broken Clouds" */
+    font-size: 1.5rem;
+}
+
+/* 6. Details section (Humidity, Wind) */
+.details {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0,0,0, 0.15); /* Slightly darker inner box */
+    padding: 1.2rem;
+    border-radius: 16px;
+}
+
+.humidity, .wind {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* 7. Loading and Error Messages */
+.loading {
+    text-align: center;
+    font-size: 1.2rem;
+    display: none; 
+}
+
+.error-message {
+    text-align: center;
+    background: rgba(255, 75, 75, 0.4);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
